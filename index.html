@@ -192,10 +192,91 @@ body.side-open .side{transform:none;visibility:visible;transition:transform .28s
 .mb{display:grid;grid-template-columns:130px 1fr 80px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.mb span:nth-child(2){background:var(--bg2);border-radius:4px;height:16px;overflow:hidden}.mb i{display:block;height:100%;border-radius:4px}.mb:hover{background:var(--hv)}
 #auth{position:fixed;inset:0;z-index:60;background:var(--bg2);display:grid;place-items:center;padding:16px;overflow:auto}
 @media(max-width:700px){#usr{display:none}}
+
+/* ===== REDESIGN: menu lateral + painel reorganizado ===== */
+:root{--hh:64px;--rw:264px;--rd:16px}
+body{background:var(--bg2);font-family:"Inter","Open Sans",system-ui,sans-serif}
+.shell{display:grid;grid-template-columns:var(--rw) minmax(0,1fr);min-height:100vh}
+.main{min-width:0}
+.rail{position:sticky;top:0;height:100vh;align-self:start;display:flex;flex-direction:column;gap:14px;padding:22px 14px 16px;overflow-y:auto;color:#fff;z-index:35;background:radial-gradient(120% 60% at 0 0,color-mix(in srgb,var(--nav2) 55%,transparent),transparent 60%),var(--nav)}
+.rbrand{display:flex;align-items:center;gap:12px;padding:0 8px 6px}
+.rbrand .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--ac),#f2cb70);color:var(--nav);display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 6px 16px #0005}
+.rbrand b{display:block;font-size:15px;line-height:1.2}.rbrand small{opacity:.65;font-size:12px}
+.rnew{border:0;border-radius:12px;padding:11px 14px;background:var(--ac);color:#2a1a00;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px #0004;transition:.15s}.rnew:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#nav{display:flex;flex-direction:column;gap:2px;flex:1}
+#nav .gl{font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;opacity:.5;padding:16px 12px 6px;font-weight:700}
+#nav button{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:#ffffffc9;padding:10px 12px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+#nav button:hover{background:#ffffff14;color:#fff}#nav button.on{background:#ffffff22;color:#fff}
+#nav button.on:before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--ac)}
+#nav .cnt{margin-left:auto;background:#ffffff26;color:#fff;font-size:11.5px;padding:1px 8px}
+.rfoot .ent{display:inline-block;background:#ffffff1a;padding:6px 12px;border-radius:20px;font-size:12px}
+.railov,.mbtn{display:none}
+/* topo */
+.top{position:sticky;top:env(safe-area-inset-top,0px);height:var(--hh);display:flex;align-items:center;gap:8px;padding:0 28px;background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(12px);color:var(--tx);border:0;border-bottom:1px solid var(--bd);box-shadow:none;z-index:20}
+.crumb{background:none;padding:0;margin:0;max-width:none;font-size:12.5px;color:var(--mu)}.crumb i{font-style:normal;opacity:.5;margin:0 4px}.crumb b{color:var(--tx);font-weight:600}
+.top .ent{background:var(--ln);color:var(--pr);padding:5px 12px;font-size:12px;border-radius:20px}
+.tbtn{background:var(--bg2);color:var(--tx);border:1px solid var(--bd)}.tbtn:hover{background:var(--ln);color:var(--pr)}.tbtn.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.mbtn{border:1px solid var(--bd);background:var(--bg2);color:var(--tx);width:38px;height:38px;border-radius:12px;place-items:center;cursor:pointer;margin-right:6px}
+.side{top:calc(var(--hh) + env(safe-area-inset-top,0px))}.sideov{inset:var(--hh) 0 0 0}
+/* conteúdo */
+.wrap{max-width:1280px;padding:28px 28px 60px}
+.hd{margin-bottom:20px}h1.pt{display:block;font-size:28px;margin:0;letter-spacing:-.025em}.psub{margin:4px 0 0;color:var(--mu);font-size:14px}
+body[data-tab=det] .hd{display:none}
+.card,.kpi,.tw,.tools{border:1px solid var(--bd);box-shadow:0 1px 2px #1a0a1008;border-radius:var(--rd)}
+.card h3{border:0;padding:0;margin:0}.ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sec{margin:26px 0 12px}.sec h2{margin:0;font-size:18px;letter-spacing:-.01em}
+/* visão geral */
+.ov{padding:22px 24px;background:linear-gradient(135deg,var(--nav),var(--nav2));color:#fff;border:0;box-shadow:0 14px 34px color-mix(in srgb,var(--nav) 30%,transparent)}
+.ovt{display:grid;grid-template-columns:auto minmax(160px,1fr) auto;gap:28px;align-items:center}
+.ovt .sub{color:#ffffffb3;display:block}.ovt b{font-size:44px;line-height:1.05;letter-spacing:-.03em}
+.seg{display:flex;gap:4px;height:14px}.seg i{border-radius:7px;min-width:0}.seg i.g{background:#4ade80}.seg i.y{background:#fbbf24}.seg i.r{background:#f87171}.seg i.x{background:#cbd5e1}
+.ova{display:flex;gap:10px;flex-wrap:wrap}.ov .btn{background:#fff;color:var(--nav);box-shadow:none}.ov .btn.s{background:#ffffff26;color:#fff;border:1px solid #ffffff40}
+.kpis{margin:16px 0}.kpi{padding:16px 18px;background:var(--sf)!important}.kpi:before{display:none}
+.kpi .kt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--mu)}.kpi .kd{width:10px;height:10px;border-radius:50%;background:var(--bd)}
+.kpi.g .kd{background:var(--g)}.kpi.y .kd{background:var(--y)}.kpi.r .kd{background:var(--r)}.kpi.x .kd{background:var(--mu)}
+.kpi b{font-size:36px;margin:6px 0 0}.kpi .ks{font-size:12.5px}.kpi .bar{height:5px}
+.kpi.g b{color:var(--g)}.kpi.y b{color:#b07d00}.kpi.r b{color:var(--r)}.kpi.x b{color:var(--tx)}.kpi.on{outline:2px solid var(--pr);outline-offset:-2px}
+.main2{grid-template-columns:1.25fr 1fr;align-items:start}@media(max-width:1000px){.main2{grid-template-columns:1fr}}
+.ul{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.ur{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--bd);border-radius:14px;cursor:pointer;transition:.15s;background:var(--bg)}.ur:hover{border-color:var(--r);background:var(--rb)}
+.dd{flex:none;width:56px;height:56px;border-radius:14px;background:var(--rb);color:var(--r);display:grid;place-content:center;text-align:center;font-size:10.5px;font-weight:700;text-transform:uppercase}.dd b{font-size:22px;line-height:1}
+.ui{flex:1;min-width:0}.ui .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ua{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.ur{flex-wrap:wrap}.ua{width:100%;justify-content:flex-start}}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:230px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;cursor:pointer;border-radius:10px;padding:4px 0;transition:.15s}.col:hover,.col.on{background:var(--ln)}
+.col em{font-style:normal;font-size:12px;font-weight:700}.col span{width:100%;max-width:26px;flex:1;display:flex;align-items:flex-end;background:var(--bg2);border-radius:8px;overflow:hidden}.col i{width:100%;border-radius:8px;transition:height .6s}
+.col label{margin:0;text-align:center;font-size:11px;line-height:1.1;text-transform:capitalize}.col small{display:block;opacity:.55;font-size:9.5px}
+/* lista */
+.tools{padding:10px;gap:8px}.tools input#qs{background-color:var(--bg2);border-color:transparent}
+.lst{border:1px solid var(--bd)!important}.lst th{background:var(--bg2);color:var(--mu)}.l-count{background:var(--sf)}
+.pill{border-radius:20px}.btn{background:var(--pr);box-shadow:none}.btn:hover{box-shadow:0 6px 14px color-mix(in srgb,var(--pr) 30%,transparent)}
+/* detalhe */
+.dhero{display:grid;grid-template-columns:1fr auto;gap:10px 28px;padding:22px 24px;margin-bottom:16px;border-radius:20px;background:var(--sf);border:1px solid var(--bd);border-top:5px solid var(--sc,var(--bd));box-shadow:0 8px 24px #1a0a1010}
+.dhero.s-g{--sc:var(--g)}.dhero.s-y{--sc:var(--y)}.dhero.s-r{--sc:var(--r)}.dhero.s-x{--sc:var(--mu)}
+.dh-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh-main{grid-column:1}.dh-main>.row{margin-top:8px}.dh-main h2{font-size:26px;letter-spacing:-.02em;margin:2px 0}
+.dh-emp{grid-column:1}.dh-emp b{display:block;font-size:16px}.dh-emp span{display:block;color:var(--mu);margin-top:4px;max-width:70ch}
+.dh-days{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:10px;min-width:220px;align-self:center;padding:16px 18px;background:var(--bg2);border-radius:16px}
+.dh-days .big{text-align:left}.dh-days .big b{font-size:46px;color:var(--sc,var(--pr))}
+@media(max-width:760px){.dhero{grid-template-columns:1fr}.dh-days{grid-column:1;grid-row:auto}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.dl,.dr{display:flex;flex-direction:column;min-width:0}
+@media(max-width:1000px){.dgrid{grid-template-columns:1fr}}
+.dgrid .card{margin-bottom:16px}.dgrid .card h3{margin-bottom:12px}.dgrid .pv input[type=text]{width:38%}
+/* mobile */
+@media(max-width:1000px){
+ .shell{display:block}.mbtn{display:grid}
+ .rail{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-105%);transition:transform .28s cubic-bezier(.3,.7,.2,1);box-shadow:14px 0 40px #0006;z-index:50}
+ body.rail-open .rail{transform:none}body.rail-open .railov{display:block;position:fixed;inset:0;background:#0007;z-index:45}
+ .top{padding:0 14px}.wrap{padding:20px 14px 50px}.ovt{grid-template-columns:1fr}h1.pt{font-size:24px}
+}
+@media(max-width:600px){.top .ent{display:none}.cols{height:190px;gap:3px}}
+@media print{.rail,.railov,.mbtn{display:none!important}.shell{display:block}}
 </style></head><body>
-<div class="top"><div class="brand"><span class="logo">GC</span>Gestão de contratos - Jundiá RN</div><span class="sp"></span><span class="ent">● Prefeitura de Jundiá</span><button class="tbtn" id="tbtn" onclick="lateral()" aria-label="Abrir ou fechar a barra de ferramentas" title="Ferramentas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Ferramentas</span></button><button class="avatar" id="av" onclick="setTab('config')" title="Configurações"></button></div>
-<div class="crumb" id="crumb"></div>
-<div class="wrap"><h1 class="pt" id="pt"></h1><div class="tabs" id="nav"></div><div id="app">Carregando…</div></div><div id="mo"></div>
+<div class="shell"><aside class="rail" id="rail"><div class="rbrand"><span class="logo">GC</span><div><b>Gestão de contratos</b><small>Jundiá · RN</small></div></div>
+<button class="rnew" onclick="setTab('novo');menu(false)">+ Novo / Importar PDF</button><nav id="nav"></nav>
+<div class="rfoot"><span class="ent">● Prefeitura de Jundiá</span></div></aside><div class="railov" onclick="menu(false)"></div>
+<div class="main"><div class="top"><button class="mbtn" id="mbtn" onclick="menu()" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb" id="crumb"></div><span class="sp"></span><button class="tbtn" id="tbtn" onclick="lateral()" aria-label="Abrir ou fechar a barra de ferramentas" title="Ferramentas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Ferramentas</span></button><button class="avatar" id="av" onclick="setTab('config')" title="Configurações"></button></div><div class="wrap"><div class="hd"><h1 class="pt" id="pt"></h1><p class="psub" id="psub"></p></div><div id="app">Carregando…</div></div></div></div>
+<div id="mo"></div>
 <div class="sideov" onclick="lateral(false)"></div><aside class="side" id="side" aria-hidden="true"></aside>
 <script>
 const $=s=>document.querySelector(s);
@@ -297,10 +378,12 @@ function setTab(t){tab=t;sel=null;render()}
 function render(){
   const n=k=>docs.filter(c=>c.tipo===k).length,pc=docs.filter(c=>(c.prov||[]).some(p=>!p.done)).length;
   const T=[["painel","Painel"],["contrato","Contratos",n("contrato")],["ata","Atas",n("ata")],["prov","Providências",pc],["notas","Anotações",notas().length],["cal","Calendário"],["config","⚙ Configurações"],["novo","+ Novo / Importar PDF"]];
-  $("#nav").innerHTML=T.map(([k,l,c])=>`<button class="${tab===k||(tab==="det"&&k===(get(sel)?.tipo||"contrato"))?"on":""}" onclick="setTab('${k}')">${l}${c!=null?`<span class="cnt">${c}</span>`:""}</button>`).join("");
+  const ico={painel:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',contrato:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',ata:'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>',prov:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',notas:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',config:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.4-2.7a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'};
+  const G=[["Visão geral",["painel","cal"]],["Cadastros",["contrato","ata","prov"]],["Organização",["notas"]],["Sistema",["config"]]],TM=Object.fromEntries(T.map(x=>[x[0],x]));
+  $("#nav").innerHTML=G.map(([g,ks])=>`<div class="gl">${g}</div>`+ks.map(k=>{const[,l,c]=TM[k];return`<button class="${tab===k||(tab==="det"&&k===(get(sel)?.tipo||"contrato"))?"on":""}" onclick="setTab('${k}');menu(false)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>${l.replace("⚙ ","")}${c!=null?`<span class="cnt">${c}</span>`:""}</button>`}).join("")).join("");
   const names={painel:"Painel de vencimentos",contrato:"Contratos",ata:"Atas",prov:"Providências necessárias",novo:"Novo registro",config:"Configurações",notas:"Anotações",cal:"Calendário administrativo",det:"Detalhes"};
-  $("#pt").innerHTML=`<svg width="26" height="22" viewBox="0 0 24 20" fill="currentColor"><path d="M2 2h7l2 2h11v14H2z"/></svg>${names[tab]}`;
-  $("#crumb").textContent="Prefeitura de Jundiá » Gestão de contratos » "+names[tab];
+  $("#pt").textContent=names[tab];const SUB={painel:"Acompanhe vigências, prazos e providências em um só lugar.",contrato:"Todos os contratos cadastrados, ordenados e filtráveis.",ata:"Atas de registro de preços e seus vencimentos.",prov:"Instrumentos com ações pendentes, do mais próximo do vencimento ao mais distante.",novo:"Importe o PDF e confira os dados antes de salvar.",config:"Perfil e aparência do sistema.",notas:"Lembretes e anotações com notificação opcional.",cal:"Vencimentos, assinaturas, ocorrências e anotações no mês."};$("#psub").textContent=SUB[tab]||"";document.body.dataset.tab=tab;
+  $("#crumb").innerHTML="Prefeitura de Jundiá <i>/</i> <b>"+names[tab]+"</b>";
   const a=$("#app");
   if(tab==="painel")a.innerHTML=painel();else if(tab==="contrato"||tab==="ata")a.innerHTML=lista(tab);
   else if(tab==="prov")a.innerHTML=provTodas();else if(tab==="config")a.innerHTML=config();else if(tab==="notas")a.innerHTML=anotacoes();else if(tab==="cal")a.innerHTML=calendario();else if(tab==="novo"){if(!$("#pf")){a.innerHTML=novo();bindNovo()}}else{a.innerHTML=detalhe();totI()}
@@ -666,13 +749,15 @@ async function provRap(id){const t=await askTxt("Providência para este registro
 
 /* ---------- Painel: ações urgentes + linha do tempo + resumos ---------- */
 function painel(){
-  const v={g:0,y:0,r:0,x:0};docs.forEach(c=>v[sem(c)[0]]++);
-  const k=(c,l)=>`<div class="kpi ${c} ${fs===c?"on":""}" onclick="fs=fs==='${c}'?'':'${c}';pg=1;render()"><b>${v[c]}</b><span>${l}</span></div>`;
+  const v={g:0,y:0,r:0,x:0};docs.forEach(c=>v[sem(c)[0]]++);const T=docs.length||1;
+  const kp=(c,t,l)=>`<div class="kpi ${c} ${fs===c?"on":""}" onclick="fs=fs==='${c}'?'':'${c}';pg=1;render()"><div class="kt"><span class="kd"></span>${t}</div><b>${v[c]}</b><span class="ks">${l}</span><div class="bar"><i class="${c}" style="width:${Math.round(v[c]/T*100)}%"></i></div></div>`;
   const urg=docs.filter(c=>{const d=dias(c);return d!==null&&d>=0&&d<=30&&!pend(c).length}).sort((a,b)=>dias(a)-dias(b));
   const M=mesesLista(0,11).map(k=>({k,n:0}));docs.forEach(c=>{const f=fimAtual(c);if(f&&dias(c)>=0){const m=M.find(x=>x.k===f.slice(0,7));if(m)m.n++}});const mx=Math.max(1,...M.map(m=>m.n));
-  const ur=`<div class="card" style="border-left:5px solid var(--r)"><h3>🚨 Ações urgentes <span class="cnt">${urg.length}</span></h3><div class="sub" style="margin-bottom:6px">Vencem em até 30 dias e ainda não têm providência pendente.</div><div style="max-height:340px;overflow:auto">${urg.map(c=>`<div class="al" onclick="abrir('${c.id}')"><span><b class="num">${esc(num(c))}</b> – ${esc(c.empresa)}<div class="sub">${esc((c.objeto||"").slice(0,80))}</div></span><span class="row" style="gap:6px"><span class="sub" style="white-space:nowrap">${br(fimAtual(c))} · ${dias(c)}d</span><button class="btn sm" onclick="event.stopPropagation();provRap('${c.id}')">+ Providência</button><button class="btn s sm" onclick="event.stopPropagation();docGen('oficio','${c.id}')">Ofício</button></span></div>`).join("")||'<div class="sub">✔ Nenhuma ação urgente pendente.</div>'}</div></div>`;
-  const ch=`<div class="card"><h3>📊 Vencimentos por mês</h3>${M.map((m,i)=>`<div class="mb" style="cursor:pointer" title="Filtrar a lista por este mês" onclick="MES='${m.k}';pg=1;render()"><span>${mesNome(m.k)}</span><span><i style="width:${Math.max(m.n?4:0,m.n/mx*100)}%;background:var(--${i===0?"r":i<3?"y":"g"})"></i></span><b>${m.n} ${m.n===1?"vence":"vencem"}</b></div>`).join("")}</div>`;
-  return`<div class="kpis">${k("g","Verde · mais de 90 dias")}${k("y","Amarelo · 31 a 90 dias")}${k("r","Vermelho · 30 dias ou menos")}${k("x","Vencidos / sem data")}</div><div class="row" style="margin-bottom:14px;flex-wrap:wrap"><button class="btn" onclick="zap()">💬 Resumo para WhatsApp (60 dias)</button><button class="btn s" onclick="relMes()">📄 Relatório mensal (PDF)</button></div><div class="two">${ur}${ch}</div>${lista("all")}`}
+  const mc=k=>{const[y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+"<small>"+y.slice(2)+"</small>"};
+  const seg=["g","y","r","x"].map(c=>`<i class="${c}" style="flex:${v[c]}" title="${v[c]}"></i>`).join("");
+  const ur=`<section class="card"><div class="ch"><h3>🚨 Ações urgentes <span class="cnt">${urg.length}</span></h3><span class="sub">Vencem em até 30 dias, sem providência pendente</span></div><div class="ul">${urg.map(c=>`<div class="ur" onclick="abrir('${c.id}')"><div class="dd"><b>${dias(c)}</b>dias</div><div class="ui"><b class="num">${esc(num(c))}</b> · ${esc(c.empresa)}<div class="sub">${esc((c.objeto||"").slice(0,90))}</div><div class="sub">Vence em ${br(fimAtual(c))}</div></div><div class="ua"><button class="btn sm" onclick="event.stopPropagation();provRap('${c.id}')">+ Providência</button><button class="btn s sm" onclick="event.stopPropagation();docGen('oficio','${c.id}')">Ofício</button></div></div>`).join("")||'<div class="emp">✔ Nenhuma ação urgente pendente.</div>'}</div></section>`;
+  const ch=`<section class="card"><div class="ch"><h3>📊 Vencimentos por mês</h3><span class="sub">Clique em uma coluna para filtrar</span></div><div class="cols">${M.map((m,i)=>`<div class="col ${MES===m.k?"on":""}" title="${mesNome(m.k)}: ${m.n}" onclick="MES='${m.k}';pg=1;render()"><em>${m.n}</em><span><i style="height:${Math.max(m.n?5:1,m.n/mx*100)}%;background:var(--${i===0?"r":i<3?"y":"g"})"></i></span><label>${mc(m.k)}</label></div>`).join("")}</div></section>`;
+  return`<section class="ov card"><div class="ovt"><div><span class="sub">Instrumentos monitorados</span><b>${docs.length}</b></div><div class="ovb"><div class="seg">${seg}</div></div><div class="ova"><button class="btn" onclick="zap()">💬 Resumo WhatsApp</button><button class="btn s" onclick="relMes()">📄 Relatório mensal</button></div></div></section><div class="kpis">${kp("g","Verde","Mais de 90 dias")}${kp("y","Amarelo","31 a 90 dias")}${kp("r","Vermelho","30 dias ou menos")}${kp("x","Vencidos","Vencidos / sem data")}</div><div class="two main2">${ur}${ch}</div><div class="sec"><h2>Todos os instrumentos</h2></div>${lista("all")}`}
 function zap(){const l=docs.filter(c=>{const d=dias(c);return d!==null&&d>=0&&d<=60}).sort((a,b)=>dias(a)-dias(b)),ln=c=>`• ${num(c)} – ${c.empresa} – vence ${br(fimAtual(c))} (${dias(c)}d)${pend(c).length?" ✅ em andamento":" ⚠️ sem providência"}`,r=l.filter(c=>dias(c)<=30),y=l.filter(c=>dias(c)>30);
   let t=`*Contratos e atas a vencer – próximos 60 dias*\n_Prefeitura de Jundiá/RN · ${br(hoje0())}_\n\n`;if(r.length)t+=`🔴 *Até 30 dias (${r.length})*\n${r.map(ln).join("\n")}\n\n`;if(y.length)t+=`🟡 *31 a 60 dias (${y.length})*\n${y.map(ln).join("\n")}\n\n`;if(!l.length)t+="Nenhum contrato ou ata vence nos próximos 60 dias.";
   $("#mo").innerHTML=`<div class="modal"><div><h2 style="margin-top:0">💬 Resumo para o gestor</h2><textarea id="zt" rows="14">${esc(t.trim())}</textarea><br><br><div class="row"><button class="btn" onclick="zapCopia()">Copiar</button><a class="btn s" target="_blank" rel="noopener" onclick="this.href='https://wa.me/?text='+encodeURIComponent($('#zt').value)">Abrir no WhatsApp</a><button class="btn s" onclick="$('#mo').innerHTML=''">Fechar</button></div></div></div>`}
@@ -699,6 +784,24 @@ const _det=detalhe;detalhe=function(){const c=get(sel),h=_det();if(!c)return h;c
   return h+`<div class="card"><h3>📑 Gerar documentos</h3><div class="row" style="flex-wrap:wrap">${b("oficio","Ofício de notificação")}${b("prorrog","Solicitação de prorrogação")}${b("termo","Termo aditivo (minuta)")}${b("fiscal","Designação de fiscal")}<button class="btn s sm" onclick="dup('${c.id}')">⧉ Duplicar registro</button></div></div><div class="card"><h3>👁 Pré-visualização do PDF</h3>${arqs(c).length?`<div class="row" style="flex-wrap:wrap">${arqs(c).map((d,i)=>`<button class="btn s sm" onclick="prevPdf(${i})">${esc(d.nome||"PDF "+(i+1))}</button>`).join("")}</div>`:'<div class="sub">Nenhum PDF anexado.</div>'}<div id="pvpdf" style="margin-top:10px"></div></div>`};
 async function prevPdf(i){const d=arqs(get(sel))[i],b=$("#pvpdf");try{let u=d.url;if(d.id){const it=await dbGet("pdfs",d.id);if(!it)throw 0;u=URL.createObjectURL(new Blob([it.blob],{type:"application/pdf"}))}b.innerHTML=`<iframe src="${esc(u)}" style="width:100%;height:640px;border:1px solid var(--bd);border-radius:6px"></iframe>`}catch(e){b.innerHTML='<div class="msg e">Arquivo não encontrado neste navegador.</div>'}}
 </script>
+<script>
+function menu(f){document.body.classList.toggle("rail-open",f===undefined?!document.body.classList.contains("rail-open"):f)}
+function organizaDetalhe(){
+  const a=$("#app"),c=get(sel);if(!c||!a.children[1])return;const[st]=sem(c),K=[...a.children],top=K[0],main=K[1];
+  const hdr=main.querySelector(":scope>.row.sb"),days=main.querySelector(':scope>.row[style*="gap:20px"]');main.querySelector(":scope>br")?.remove();
+  const hero=document.createElement("section");hero.className="dhero s-"+st;
+  hero.innerHTML='<div class="dh-top"></div><div class="dh-main"><span class="sub">'+(c.tipo==="ata"?"Ata de registro de preços":"Contrato")+'</span></div><div class="dh-emp"></div><div class="dh-days"></div>';
+  [...top.children].forEach(x=>hero.querySelector(".dh-top").append(x));hero.querySelector(".dh-main").append(...hdr.children);
+  hero.querySelector(".dh-emp").innerHTML="<b>"+esc(c.empresa)+"</b><span>"+esc((c.objeto||"").slice(0,220))+"</span>";
+  if(days)hero.querySelector(".dh-days").append(...days.children);hdr.remove();days?.remove();top.remove();
+  const by=t=>[...a.querySelectorAll(".card")].find(x=>x.querySelector(":scope>h3")?.textContent.includes(t));
+  const L=[main,by("Providências"),by("Linha do tempo"),by("Registrar"),by("Itens")],Rr=[by("Documentos do contrato"),by("Documentos anexados"),by("Gerar"),by("Pré-visualização")];
+  const g=document.createElement("div");g.className="dgrid";const l=document.createElement("div"),r=document.createElement("div");l.className="dl";r.className="dr";
+  L.filter(Boolean).forEach(x=>l.append(x));Rr.filter(Boolean).forEach(x=>r.append(x));g.append(l,r);a.querySelector(".two")?.remove();a.prepend(hero);a.append(g);
+}
+const _rd=render;render=function(){_rd();if(tab==="det")organizaDetalhe()};
+</script>
+
 <script>
 /* ===== Contas e sincronização (Supabase) ===== */
 const SB_URL="",SB_KEY="";/* opcional: cole aqui a URL e a chave "anon" para não digitar em cada aparelho */
