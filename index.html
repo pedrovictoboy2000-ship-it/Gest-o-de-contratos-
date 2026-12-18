@@ -1286,6 +1286,64 @@ tbody tr{transition:background .15s}
 .gcch .bc.on .bt{outline:2px solid color-mix(in srgb,var(--pr) 75%,var(--sc));outline-offset:2px}
 </style>
 
+<style id="vm-chart-v2">
+/* Vencimentos por mês — visual v2 */
+@property --vm-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root section.card.vmch{position:relative;overflow:hidden!important;padding:22px!important;border-radius:24px!important;isolation:isolate;animation:none!important}
+.vmch::before{content:"";position:absolute;right:-25%;top:-45%;width:75%;height:95%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac,var(--pr)) 30%,transparent),transparent);filter:blur(34px);opacity:.75;z-index:-1;pointer-events:none}
+.vmch::after{content:"";position:absolute;left:-20%;bottom:-50%;width:70%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pr) 22%,transparent),transparent);filter:blur(40px);opacity:.6;z-index:-1;pointer-events:none}
+.vm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.vmch .vm-head h3{margin:0;padding:0;border:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.vmch .vm-head .sub{display:block;margin-top:5px;font-size:12px;line-height:1.4;max-width:36ch}
+.vm-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vm-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--pr);background:color-mix(in srgb,var(--pr) 11%,transparent);border:1px solid color-mix(in srgb,var(--pr) 28%,transparent);backdrop-filter:blur(8px)}
+.vm-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:vmPing 2.2s infinite}
+@keyframes vmPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.vm-read{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:16px 0 12px;padding:13px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--pr) 14%,transparent),color-mix(in srgb,var(--ac,var(--pr)) 8%,transparent));border:1px solid color-mix(in srgb,var(--pr) 24%,transparent);box-shadow:inset 0 1px 0 #ffffff14}
+.vm-rt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vm-tag{font-size:11px;font-weight:600;color:var(--mu)}
+.vm-rm{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--tx)}
+.vm-rn{display:flex;align-items:baseline;gap:8px;text-align:right;flex-wrap:wrap;justify-content:flex-end}
+.vm-rn b{font-size:38px;line-height:1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--pr),var(--ac,var(--pr)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vm-ru{font-size:11px;color:var(--mu);font-weight:600;max-width:15ch;line-height:1.25}
+.vm-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(44px,1fr);gap:8px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 12px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--pr) 50%,transparent) transparent}
+.vm-bars::-webkit-scrollbar{height:6px}.vm-bars::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--pr),var(--ac,var(--pr)));border-radius:99px}.vm-bars::-webkit-scrollbar-track{background:transparent}
+.vm-col{--c:#2fd39a;--c1:#5cf0c0;--c2:#0f9d73;position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;height:236px;padding:9px 4px 8px;border-radius:17px;cursor:pointer;outline:none;scroll-snap-align:start;transition:transform .4s cubic-bezier(.2,1.1,.3,1.25),background .25s,box-shadow .3s}
+.vm-col.lv-y{--c:#f5a524;--c1:#ffd36b;--c2:#f08a0b}
+.vm-col.lv-r{--c:#f43f6e;--c1:#ff93aa;--c2:#e11d48}
+.vm-col.lv-z{--c:var(--mu)}
+.vm-col:hover{transform:translateY(-5px);background:color-mix(in srgb,var(--c) 11%,transparent)}
+.vm-col:active{transform:translateY(-2px) scale(.97)}
+.vm-col:focus-visible{box-shadow:0 0 0 2px var(--pr)}
+.vm-n{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tx);line-height:1;min-height:14px}
+.vm-col.top .vm-n::before{content:"★";color:#ffc94d;margin-right:3px;font-size:11px;text-shadow:0 0 10px #ffc94d}
+.vm-track{position:relative;flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end;overflow:hidden;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--tx) 4%,transparent),color-mix(in srgb,var(--tx) 11%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tx) 9%,transparent),inset 0 6px 14px #00000022}
+.vm-fill{position:relative;display:block;width:100%;height:var(--h);border-radius:999px;overflow:hidden;transform-origin:bottom;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 0 20px -2px var(--c),inset 0 1px 0 #ffffff66}
+.vm-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff70 50%,transparent 70%);transform:translateX(-130%)}
+.vm-col:hover .vm-fill::after{animation:vmSheen .9s ease}
+.vm-col.lv-z .vm-fill{height:6px;opacity:.4;background:var(--mu);box-shadow:none}
+.vm-col.lv-z .vm-n{color:var(--mu);font-weight:600}
+.vm-lb{font-size:12px;font-weight:700;text-transform:capitalize;text-align:center;line-height:1.1;color:var(--tx)}
+.vm-lb small{display:block;margin-top:3px;font-size:10px;font-weight:600;color:var(--mu)}
+.vm-col.now .vm-lb::before{content:"";display:block;width:5px;height:5px;margin:0 auto 4px;border-radius:50%;background:var(--pr);box-shadow:0 0 10px var(--pr)}
+.vm-col.on{background:color-mix(in srgb,var(--pr) 14%,transparent);box-shadow:0 14px 34px -14px var(--pr)}
+.vm-col.on::before{content:"";position:absolute;inset:0;border-radius:17px;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--vm-a),var(--pr),var(--ac,var(--pr)),#38e0ff,var(--pr));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:vmSpin 3.5s linear infinite}
+.vm-col.top .vm-fill{animation:vmGlow 2.8s ease-in-out 1.6s infinite}
+/* entrada (uma única vez) */
+.vm-wrap:not(.vm-still) .vm-fill{animation:vmGrow 1s calc(.1s + var(--i)*65ms) cubic-bezier(.2,1.25,.35,1) both}
+.vm-wrap:not(.vm-still) .vm-col.top .vm-fill{animation:vmGrow 1s calc(.1s + var(--i)*65ms) cubic-bezier(.2,1.25,.35,1) both,vmGlow 2.8s ease-in-out 1.8s infinite}
+.vm-wrap:not(.vm-still) .vm-fill::after{animation:vmSheen 1.2s calc(.7s + var(--i)*65ms) ease both}
+.vm-wrap:not(.vm-still) .vm-n,.vm-wrap:not(.vm-still) .vm-lb{animation:vmPop .6s calc(.35s + var(--i)*65ms) both}
+.vm-wrap:not(.vm-still) .vm-read{animation:vmPop .6s both}
+@keyframes vmGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes vmSheen{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@keyframes vmPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vmGlow{0%,100%{box-shadow:0 0 14px -2px var(--c),inset 0 1px 0 #ffffff66}50%{box-shadow:0 0 30px 2px var(--c),inset 0 1px 0 #ffffff66}}
+@keyframes vmSpin{to{--vm-a:360deg}}
+@media(max-width:700px){:root section.card.vmch{padding:16px!important}.vm-rn b{font-size:32px}.vm-col{height:214px}.vm-bars{grid-auto-columns:minmax(42px,1fr);gap:6px}}
+@media(prefers-reduced-motion:reduce){.vmch *,.vmch *::before{animation:none!important;transition:none!important}}
+</style>
+
 </head><body>
 <div class="shell"><aside class="rail" id="rail"><div class="rbrand"><span class="logo">GC</span><div class="rtx"><b>Gestão de contratos</b><small>Jundiá · RN</small></div></div>
 <button class="rnew" onclick="setTab('novo');menu(false)"><span class="pl">+</span><span class="lb">Novo / Importar PDF</span></button><nav id="nav"></nav>
@@ -2536,12 +2594,29 @@ const key="onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDef
 function kpis(){const v={g:0,y:0,r:0,x:0};docs.forEach(c=>v[sem(c)[0]]++);const T=docs.length||1;
  return[["g","Verde","Mais de 90 dias"],["y","Amarelo","31 a 90 dias"],["r","Vermelho","30 dias ou menos"],["x","Vencidos","Vencidos / sem data"]].map(([c,t,l],i)=>{const p=Math.round(v[c]/T*100);
   return`<div class="kpi ${c}${fs===c?" on":""}" style="--i:${i}" role="button" tabindex="0" aria-pressed="${fs===c}" onclick="gcKpi('${c}')" ${key}><div class="kt"><span class="ki">${IC[c]}</span><span class="kn">${t}</span>${fs===c?'<span class="kf">Filtrando ✕</span>':""}</div><b>${v[c]}</b><span class="ks">${l}</span><div class="kb"><div class="kbar"><i style="--w:${p}%"></i></div><em>${p}% do total</em></div></div>`}).join("")}
+var VMA=1;
 function chart(){const M=mesesLista(0,11).map(k=>({k,n:0}));docs.forEach(c=>{const f=fimAtual(c);if(f&&dias(c)>=0){const m=M.find(x=>x.k===f.slice(0,7));if(m)m.n++}});
- const mx=Math.max(1,...M.map(m=>m.n)),tot=M.reduce((a,m)=>a+m.n,0),mc=k=>{const[y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+"<small>"+y.slice(2)+"</small>"};
- return`<div class="ch2"><div><h3>Vencimentos por mês</h3><span class="sub">Clique em uma coluna para filtrar a tabela</span></div><div class="lc">${MES?`<span class="fc">${mesNome(MES)}<button onclick="gcMes('${MES}')" aria-label="Remover filtro de mês">✕</button></span>`:""}<span class="tot">${tot} registros · 12 meses</span></div></div><div class="bcs">${M.map((m,i)=>{const pc=tot?Math.round(m.n/tot*100):0,on=MES===m.k;
-  const nivel=m.n===0?"z":m.n/mx>=.67?"r":m.n/mx>=.34?"y":"g";
-  return`<div class="bc ${nivel}${on?" on":""}${m.n===mx&&m.n>0?" top":""}" style="--i:${i};--h:${m.n?Math.max(6,m.n/mx*100):0}%" data-tip="${mesNome(m.k)}&#10;${m.n} vencimento${m.n===1?"":"s"} · ${pc}% do período&#10;${on?"Clique para remover o filtro":"Clique para filtrar"}" role="button" tabindex="0" aria-pressed="${on}" onclick="gcMes('${m.k}')" ${key}><em>${m.n}</em><span class="bt"><i></i></span><label>${mc(m.k)}</label></div>`}).join("")}</div>`}
-function pintar(){const k=$(".kpis");if(k)k.innerHTML=kpis();const cols=$(".cols");if(cols){const s=cols.closest("section");if(s){s.classList.add("gcch");s.innerHTML=chart()}}}
+ const mx=Math.max(1,...M.map(m=>m.n)),tot=M.reduce((a,m)=>a+m.n,0),pk=mx>0?M.find(m=>m.n===mx):null,
+ mon=k=>{const[y,m]=k.split("-");return new Date(+y,+m-1,1).toLocaleDateString("pt-BR",{month:"short"}).replace(".","")},
+ pcf=n=>tot?Math.round(n/tot*100):0,
+ tagOf=(m,on)=>on?"Filtro ativo":(pk&&m.k===pk.k?"Maior concentração":"Vencimentos no mês"),
+ sel=M.find(m=>m.k===MES)||pk||M[0],
+ anim=VMA;VMA=0;
+ return`<div class="vm-wrap${anim?"":" vm-still"}" data-tag="${tagOf(sel,!!MES&&sel.k===MES)}" data-mes="${mesNome(sel.k)}" data-n="${sel.n}" data-pc="${pcf(sel.n)}">
+ <div class="vm-head"><div><h3>Vencimentos por mês</h3><span class="sub">Clique em uma coluna para filtrar a tabela</span></div>
+ <div class="vm-tags">${MES?`<span class="fc">${mesNome(MES)}<button onclick="gcMes('${MES}')" aria-label="Remover filtro de mês">✕</button></span>`:""}<span class="vm-chip"><i class="vm-dot"></i>${tot} registros · 12 meses</span></div></div>
+ <div class="vm-read" aria-live="polite"><div class="vm-rt"><small class="vm-tag"></small><strong class="vm-rm"></strong></div><div class="vm-rn"><b>0</b><span class="vm-ru"></span></div></div>
+ <div class="vm-bars">${M.map((m,i)=>{const on=MES===m.k,nv=m.n===0?"z":m.n/mx>=.67?"r":m.n/mx>=.34?"y":"g";
+  return`<div class="vm-col lv-${nv}${on?" on":""}${pk&&m.k===pk.k?" top":""}${i===0?" now":""}" style="--i:${i};--h:${m.n?Math.max(8,m.n/mx*100):0}%" data-tag="${tagOf(m,on)}" data-mes="${mesNome(m.k)}" data-n="${m.n}" data-pc="${pcf(m.n)}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${mesNome(m.k)}: ${m.n} vencimento${m.n===1?"":"s"}" onclick="gcMes('${m.k}')" ${key}><span class="vm-n">${m.n}</span><span class="vm-track"><i class="vm-fill"></i></span><span class="vm-lb">${mon(m.k)}<small>${m.k.slice(2,4)}</small></span></div>`}).join("")}</div></div>`}
+function vmNum(el,to,quick){const from=+el.dataset.v||0;el.dataset.v=to;cancelAnimationFrame(el._r);if(quick||from===to||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to;return}const t0=performance.now(),d=450;(function st(t){const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)el._r=requestAnimationFrame(st)})(t0)}
+function vmShow(w,d,quick){if(!w)return;const q=x=>w.querySelector(x),n=+d.n;q(".vm-tag").textContent=d.tag;q(".vm-rm").textContent=d.mes;q(".vm-ru").textContent=(n===1?"vencimento":"vencimentos")+" · "+d.pc+"% do período";vmNum(q(".vm-rn b"),n,quick)}
+function vmInit(s){const w=s.querySelector(".vm-wrap");if(!w)return;vmShow(w,w.dataset,w.classList.contains("vm-still"))}
+if(!window.__vm){window.__vm=1;
+ document.addEventListener("mouseover",e=>{const c=e.target.closest&&e.target.closest(".vm-col");if(c)vmShow(c.closest(".vm-wrap"),c.dataset)});
+ document.addEventListener("mouseout",e=>{const b=e.target.closest&&e.target.closest(".vm-bars");if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))vmShow(b.closest(".vm-wrap"),b.closest(".vm-wrap").dataset)});
+ document.addEventListener("focusin",e=>{const c=e.target.closest&&e.target.closest(".vm-col");if(c)vmShow(c.closest(".vm-wrap"),c.dataset)});
+ document.addEventListener("focusout",e=>{const w=e.target.closest&&e.target.closest(".vm-wrap");if(w&&!(e.relatedTarget&&w.contains(e.relatedTarget)))vmShow(w,w.dataset)})}
+function pintar(){const k=$(".kpis");if(k)k.innerHTML=kpis();const cols=$(".cols");if(cols){const s=cols.closest("section");if(s){s.className="card vmch";s.innerHTML=chart();vmInit(s)}}}
 const _r4=render;render=function(){_r4();if(tab==="painel")pintar()};
 /* tabela */
 linhas=function(l){
